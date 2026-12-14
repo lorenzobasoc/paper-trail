@@ -94,7 +94,7 @@ class Folders(Store):
 
     # --- search ---
     def search(self, text: str, since: str | None = None, until: str | None = None,
-               where: str | None = None, limit: int = 10) -> list[dict]:
+               where: str | None = None, limit: int = 10, offset: int = 0) -> list[dict]:
         query = fts_query(text)
         if not query:
             return []
@@ -112,6 +112,9 @@ class Folders(Store):
                 table = {"entry": "entries", "card": "cards", "memory": "memories"}[row["kind"]]
                 item = db.execute(f"SELECT * FROM {table} WHERE id = ?", (row["ref"],)).fetchone()
                 if not item or item["hidden"]:
+                    continue
+                if offset > 0:
+                    offset -= 1
                     continue
                 hit = {"percorso": self.path(row["kind"], row["ref"]), "data": day, "frammento": row["fragment"]}
                 if row["kind"] == "memory" and item["valid_to"]:

@@ -13,6 +13,57 @@ class Forget(Folders):
     def _hide(self, db, table: str, batch: str, where: str, args: tuple) -> None:
         db.execute(f"UPDATE {table} SET hidden = ? WHERE hidden IS NULL AND {where}", (batch, *args))
 
+    def request_start(self, search_tool: str) -> int | None:
+        """The message where the current request began. A request to forget can take several turns: the earlier
+        ones that looked into memory and got a question back are part of it, and repeat what has to go."""
+        start = self.turn
+        with self.tx() as db:
+            row = db.execute("SELECT session_id FROM entries WHERE id = ?", (start,)).fetchone()
+            while row:
+                previous = db.execute("SELECT id FROM entries WHERE session_id = ? AND type = 'user' AND id < ? "
+                                      "ORDER BY id DESC LIMIT 1", (row["session_id"], start)).fetchone()
+                if not previous:
+                    break
+                exchange = db.execute("SELECT type, text FROM entries WHERE session_id = ? AND id >= ? AND id < ?",
+                                      (row["session_id"], previous["id"], start)).fetchall()
+                searched = any(e["type"] == "read" and e["text"].startswith(search_tool) for e in exchange)
+                if not (searched and any(e["type"] == "assistant" and "?" in e["text"] for e in exchange)):
+                    break
+                start = previous["id"]
+        return start
+
+    def _hide_memory(self, db, batch: str, ref: int) -> None:
+        """A memory with its older versions and the messages they came from."""
+        chain = [ref]
+        for memory in chain:  # grows while we walk it: every older version
+            chain += [r["id"] for r in db.execute("SELECT id FROM memories WHERE replaced_by = ?", (memory,))]
+        for memory in chain:
+            self._hide(db, "memories", batch, "id = ?", (memory,))
+            self._hide(db, "entries", batch,
+                       "id IN (SELECT entry_id FROM memory_sources WHERE memory_id = ?)", (memory,))
+
+    def _hide_what_follows_from(self, db, batch: str) -> None:
+        """Memories left without any visible origin, the replies to hidden messages, and the cards made from them."""
+        while True:
+            orphans = [r["id"] for r in db.execute(
+                "SELECT m.id FROM memories m WHERE m.hidden IS NULL "
+                "AND EXISTS (SELECT 1 FROM memory_sources s JOIN entries e ON e.id = s.entry_id "
+                "            WHERE s.memory_id = m.id AND e.hidden = ?) "
+                "AND NOT EXISTS (SELECT 1 FROM memory_sources s LEFT JOIN entries e ON e.id = s.entry_id "
+                "                WHERE s.memory_id = m.id AND (s.entry_id IS NULL OR e.hidden IS NULL))", (batch,))]
+            if not orphans:
+                break
+            for memory in orphans:
+                self._hide_memory(db, batch, memory)
+        for message in db.execute("SELECT id, session_id FROM entries WHERE hidden = ? AND type = 'user'",
+                                  (batch,)).fetchall():
+            self._hide(db, "entries", batch,
+                       "session_id = ? AND type IN ('assistant', 'read') AND id > ? AND id < ifnull((SELECT min(id) "
+                       "FROM entries WHERE session_id = ? AND type = 'user' AND id > ?), 9223372036854775807)",
+                       (message["session_id"], message["id"], message["session_id"], message["id"]))
+        self._hide(db, "cards", batch,
+                   "session_id IN (SELECT session_id FROM entries WHERE hidden = ?)", (batch,))
+
     def hide(self, paths: list[str], since_entry: int | None = None) -> str:
         """Hide what the paths point at, older versions and origins included. `since_entry` also takes the
         current turn, which repeats what has to be forgotten."""
@@ -20,23 +71,14 @@ class Forget(Folders):
         with self.tx() as db:
             for kind, ref in [self.resolve(p) for p in paths]:  # all valid before anything changes
                 if kind == "memory":
-                    chain = [ref]
-                    for memory in chain:  # grows while we walk it: every older version
-                        chain += [r["id"] for r in
-                                  db.execute("SELECT id FROM memories WHERE replaced_by = ?", (memory,))]
-                    for memory in chain:
-                        self._hide(db, "memories", batch, "id = ?", (memory,))
-                        self._hide(db, "entries", batch,
-                                   "id IN (SELECT entry_id FROM memory_sources WHERE memory_id = ?)", (memory,))
+                    self._hide_memory(db, batch, ref)
                 elif kind == "session":
-                    self._hide(db, "memories", batch,
-                               "id IN (SELECT memory_id FROM memory_sources GROUP BY memory_id HAVING "
-                               "sum(entry_id IS NULL OR entry_id NOT IN (SELECT id FROM entries WHERE session_id = ?)) = 0)",
-                               (ref,))
                     self._hide(db, "entries", batch, "session_id = ?", (ref,))
                     self._hide(db, "cards", batch, "session_id = ?", (ref,))
                 else:
                     self._hide(db, "entries" if kind == "entry" else "cards", batch, "id = ?", (ref,))
+            self._hide_what_follows_from(db, batch)
+            # after that: the current message may also be the origin of something to keep
             if since_entry is not None:
                 self._hide(db, "entries", batch, "id >= ?", (since_entry,))
         return batch

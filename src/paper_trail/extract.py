@@ -11,6 +11,7 @@ from paper_trail.memories import Memories
 log = logging.getLogger(__name__)
 Ask = Callable[[str, str, dict], Awaitable[dict]]
 MAX_ATTEMPTS, ENTRY_CHARS, PLAIN_CHARS, SIMILAR = 3, 2000, 500, 20
+PREFERENCES, DECISIONS = 30, 10  # always shown: a change of mind often shares no word with what it replaces
 SECTIONS = (("di_cosa", "Di cosa"), ("importante", "Importante"), ("in_sospeso", "In sospeso"),
             ("approfondisci", "Approfondisci per"))
 
@@ -190,13 +191,19 @@ class Extract(Memories, Folders):
         return True
 
     def _similar(self, db, text: str) -> list:
+        """The valid memories the model may replace: preferences and recent decisions, then those sharing words."""
+        valid = "valid_to IS NULL AND hidden IS NULL"
+        rows = []
+        for type_, limit in (("preferenza", PREFERENCES), ("decisione", DECISIONS)):
+            rows += db.execute(f"SELECT * FROM memories WHERE type = ? AND {valid} ORDER BY id DESC LIMIT ?",
+                               (type_, limit)).fetchall()
         query = fts_query(text)
-        if not query:
-            return []
-        return db.execute(
-            "SELECT m.* FROM search JOIN memories m ON m.id = search.ref WHERE search MATCH ? "
-            "AND search.kind = 'memory' AND m.valid_to IS NULL AND m.hidden IS NULL ORDER BY bm25(search) LIMIT ?",
-            (query, SIMILAR)).fetchall()
+        if query:
+            rows += db.execute(
+                "SELECT m.* FROM search JOIN memories m ON m.id = search.ref WHERE search MATCH ? "
+                "AND search.kind = 'memory' AND m.valid_to IS NULL AND m.hidden IS NULL ORDER BY bm25(search) LIMIT ?",
+                (query, SIMILAR)).fetchall()
+        return list({row["id"]: row for row in rows}.values())
 
     def _learn(self, item, entry_ids: set, shown: set) -> None:
         """Save one proposed memory, or drop it: what the model says is checked, not trusted."""
