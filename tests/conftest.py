@@ -31,3 +31,19 @@ def memory(tmp_path, clock):
 @pytest.fixture
 def anyio_backend():
     return "asyncio"
+
+
+def card(**over):
+    return {"titolo": "Sport", "di_cosa": "palestra", "importante": "", "in_sospeso": "",
+            "approfondisci": "", "ricordi": [], **over}
+
+
+def fake(*replies):
+    async def ask(instructions, text, schema):
+        ask.texts.append(text)
+        reply = replies[min(len(ask.texts), len(replies)) - 1]
+        if isinstance(reply, BaseException):
+            raise reply
+        return reply
+    ask.texts = []
+    return ask
