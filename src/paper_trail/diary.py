@@ -64,7 +64,7 @@ class Diary(Store):
             self.turn = entry
         return entry
 
-    def read(self, tool: str, args: dict) -> int:
+    def lookup(self, tool: str, args: dict) -> int:
         return self._entry("read", f"{tool} {json.dumps(args, ensure_ascii=False, default=str)}")
 
     def action(self, text: str, outcome: str) -> int:

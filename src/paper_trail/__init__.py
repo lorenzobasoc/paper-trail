@@ -1,10 +1,11 @@
 """Long-term memory for a personal assistant, in one SQLite file."""
 from paper_trail.diary import Diary
+from paper_trail.folders import ROOT, Folders, fts_query
 from paper_trail.memories import TYPES, Memories
 
 
-class Memory(Diary, Memories):
+class Memory(Diary, Memories, Folders):
     pass
 
 
-__all__ = ["Memory", "TYPES"]
+__all__ = ["Memory", "ROOT", "TYPES", "fts_query"]
