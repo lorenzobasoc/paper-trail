@@ -1,0 +1,836 @@
+{
+ "sessioni": [
+  {
+   "id": "s01",
+   "data": "2026-09-02",
+   "messaggi": [
+    {
+     "ruolo": "user",
+     "testo": "Da questa settimana vado in palestra il lunedì e il mercoledì."
+    },
+    {
+     "ruolo": "assistant",
+     "testo": "Segnato."
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "data": "2026-09-04",
+   "messaggi": [
+    {
+     "ruolo": "user",
+     "testo": "Sono allergico alle noci, tienilo a mente per le ricette."
+    },
+    {
+     "ruolo": "assistant",
+     "testo": "Niente noci."
+    },
+    {
+     "ruolo": "user",
+     "testo": "Mi piace cucinare il risotto la domenica."
+    },
+    {
+     "ruolo": "assistant",
+     "testo": "Ottima abitudine."
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "data": "2026-09-06",
+   "messaggi": [
+    {
+     "ruolo": "user",
+     "testo": "Il mio gatto si chiama Briciola."
+    },
+    {
+     "ruolo": "assistant",
+     "testo": "Bel nome."
+    },
+    {
+     "ruolo": "user",
+     "testo": "Ha tre anni."
+    },
+    {
+     "ruolo": "assistant",
+     "testo": "Ancora giovane."
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "data": "2026-09-09",
+   "messaggi": [
+    {
+     "ruolo": "user",
+     "testo": "Ho deciso di mettere da parte 300 euro al mese per un viaggio in Giappone."
+    },
+    {
+     "ruolo": "assistant",
+     "testo": "Bel progetto."
+    },
+    {
+     "ruolo": "user",
+     "testo": "Vorrei andarci in primavera."
+    },
+    {
+     "ruolo": "assistant",
+     "testo": "Potresti dare un'occhiata anche allo yoga per il volo lungo."
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "data": "2026-09-12",
+   "messaggi": [
+    {
+     "ruolo": "user",
+     "testo": "Il commercialista si chiama dottor Ferri, riceve solo il martedì."
+    },
+    {
+     "ruolo": "assistant",
+     "testo": "Va bene."
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "data": "2026-09-15",
+   "messaggi": [
+    {
+     "ruolo": "user",
+     "testo": "La sera non bevo più caffè perché non riesco a dormire."
+    },
+    {
+     "ruolo": "assistant",
+     "testo": "Sensato."
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "data": "2026-09-18",
+   "messaggi": [
+    {
+     "ruolo": "user",
+     "testo": "Ho scelto di studiare il portoghese con lezioni il venerdì."
+    },
+    {
+     "ruolo": "assistant",
+     "testo": "In bocca al lupo."
+    },
+    {
+     "ruolo": "user",
+     "testo": "La mia insegnante si chiama Joana."
+    },
+    {
+     "ruolo": "assistant",
+     "testo": "Segnato."
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "data": "2026-09-21",
+   "messaggi": [
+    {
+     "ruolo": "user",
+     "testo": "La bici la porto dal meccanico di via Larga."
+    },
+    {
+     "ruolo": "assistant",
+     "testo": "Ok."
+    },
+    {
+     "ruolo": "user",
+     "testo": "Preferisco le recensioni brevi, senza preamboli."
+    },
+    {
+     "ruolo": "assistant",
+     "testo": "Sarò breve."
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "data": "2026-09-25",
+   "messaggi": [
+    {
+     "ruolo": "user",
+     "testo": "Il compleanno di mia sorella Elena è il 14 marzo."
+    },
+    {
+     "ruolo": "assistant",
+     "testo": "Me lo segno."
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "data": "2026-09-29",
+   "messaggi": [
+    {
+     "ruolo": "user",
+     "testo": "Per le spese di casa divido tutto a metà con il coinquilino Davide."
+    },
+    {
+     "ruolo": "assistant",
+     "testo": "Ricevuto."
+    },
+    {
+     "ruolo": "user",
+     "testo": "La bolletta del gas la paga lui."
+    },
+    {
+     "ruolo": "assistant",
+     "testo": "Va bene, magari un comparatore di tariffe può aiutare."
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "data": "2026-10-02",
+   "messaggi": [
+    {
+     "ruolo": "user",
+     "testo": "Ho cambiato idea: in palestra ci vado il martedì e il giovedì, il lunedì esco troppo tardi."
+    },
+    {
+     "ruolo": "assistant",
+     "testo": "Aggiornato."
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "data": "2026-10-05",
+   "messaggi": [
+    {
+     "ruolo": "user",
+     "testo": "Sto leggendo Il barone rampante."
+    },
+    {
+     "ruolo": "assistant",
+     "testo": "Bel libro."
+    },
+    {
+     "ruolo": "user",
+     "testo": "Mi piacciono i romanzi brevi."
+    },
+    {
+     "ruolo": "assistant",
+     "testo": "Capito."
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "data": "2026-10-08",
+   "messaggi": [
+    {
+     "ruolo": "user",
+     "testo": "Il dentista è il 22 ottobre alle 9."
+    },
+    {
+     "ruolo": "assistant",
+     "testo": "Segnato."
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "data": "2026-10-11",
+   "messaggi": [
+    {
+     "ruolo": "user",
+     "testo": "Per il viaggio in Giappone ora metto da parte 450 euro al mese."
+    },
+    {
+     "ruolo": "assistant",
+     "testo": "Aggiornato."
+    },
+    {
+     "ruolo": "user",
+     "testo": "Partirò ad aprile."
+    },
+    {
+     "ruolo": "assistant",
+     "testo": "Bene, potresti considerare un'assicurazione sanitaria."
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "data": "2026-10-14",
+   "messaggi": [
+    {
+     "ruolo": "user",
+     "testo": "Ho deciso di non prendere l'auto: userò l'abbonamento del treno, costa meno."
+    },
+    {
+     "ruolo": "assistant",
+     "testo": "Buona scelta."
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "data": "2026-10-17",
+   "messaggi": [
+    {
+     "ruolo": "user",
+     "testo": "Le lezioni di portoghese sono passate al mercoledì."
+    },
+    {
+     "ruolo": "assistant",
+     "testo": "Aggiornato."
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "data": "2026-10-20",
+   "messaggi": [
+    {
+     "ruolo": "user",
+     "testo": "A colazione mangio yogurt greco e avena."
+    },
+    {
+     "ruolo": "assistant",
+     "testo": "Buono."
+    },
+    {
+     "ruolo": "user",
+     "testo": "Lo zucchero nel tè non lo metto."
+    },
+    {
+     "ruolo": "assistant",
+     "testo": "Ok."
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "data": "2026-10-23",
+   "messaggi": [
+    {
+     "ruolo": "user",
+     "testo": "Il mio medico di base è la dottoressa Conti."
+    },
+    {
+     "ruolo": "assistant",
+     "testo": "Segnato."
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "data": "2026-10-26",
+   "messaggi": [
+    {
+     "ruolo": "user",
+     "testo": "Il risotto adesso lo faccio il sabato, la domenica sono fuori."
+    },
+    {
+     "ruolo": "assistant",
+     "testo": "Va bene."
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "data": "2026-10-30",
+   "messaggi": [
+    {
+     "ruolo": "user",
+     "testo": "Ho comprato scarpe da corsa numero 43."
+    },
+    {
+     "ruolo": "assistant",
+     "testo": "Buone corse, magari una piscina comunale per alternare."
+    }
+   ]
+  },
+  {
+   "id": "s21",
+   "data": "2026-11-02",
+   "messaggi": [
+    {
+     "ruolo": "user",
+     "testo": "Ho un nuovo commercialista, il dottor Marini, perché Ferri è andato in pensione."
+    },
+    {
+     "ruolo": "assistant",
+     "testo": "Aggiornato."
+    }
+   ]
+  },
+  {
+   "id": "s22",
+   "data": "2026-11-05",
+   "messaggi": [
+    {
+     "ruolo": "user",
+     "testo": "La connessione di casa è con la fibra, il contratto scade a giugno."
+    },
+    {
+     "ruolo": "assistant",
+     "testo": "Segnato."
+    }
+   ]
+  },
+  {
+   "id": "s23",
+   "data": "2026-11-08",
+   "messaggi": [
+    {
+     "ruolo": "user",
+     "testo": "Ho smesso di studiare il portoghese per ora, riprendo il francese."
+    },
+    {
+     "ruolo": "assistant",
+     "testo": "Ok."
+    }
+   ]
+  },
+  {
+   "id": "s24",
+   "data": "2026-11-11",
+   "messaggi": [
+    {
+     "ruolo": "user",
+     "testo": "La bici ora la porto da un meccanico in piazza Verdi, quello di via Larga ha chiuso."
+    },
+    {
+     "ruolo": "assistant",
+     "testo": "Aggiornato."
+    }
+   ]
+  },
+  {
+   "id": "s25",
+   "data": "2026-11-14",
+   "messaggi": [
+    {
+     "ruolo": "user",
+     "testo": "Voglio dormire prima: a letto entro le 23."
+    },
+    {
+     "ruolo": "assistant",
+     "testo": "Buon proposito."
+    }
+   ]
+  },
+  {
+   "id": "s26",
+   "data": "2026-11-17",
+   "messaggi": [
+    {
+     "ruolo": "user",
+     "testo": "Il coinquilino Davide si trasferisce, da gennaio le spese di casa le pago tutte io."
+    },
+    {
+     "ruolo": "assistant",
+     "testo": "Capito."
+    }
+   ]
+  },
+  {
+   "id": "s27",
+   "data": "2026-11-20",
+   "messaggi": [
+    {
+     "ruolo": "user",
+     "testo": "Il dentista mi ha detto di tornare tra sei mesi."
+    },
+    {
+     "ruolo": "assistant",
+     "testo": "Segnato."
+    }
+   ]
+  },
+  {
+   "id": "s28",
+   "data": "2026-11-23",
+   "messaggi": [
+    {
+     "ruolo": "user",
+     "testo": "Il riscaldamento lo tengo a 19 gradi."
+    },
+    {
+     "ruolo": "assistant",
+     "testo": "Va bene."
+    },
+    {
+     "ruolo": "user",
+     "testo": "Preferisco il treno della mattina presto."
+    },
+    {
+     "ruolo": "assistant",
+     "testo": "Ok."
+    }
+   ]
+  },
+  {
+   "id": "s29",
+   "data": "2026-11-26",
+   "messaggi": [
+    {
+     "ruolo": "user",
+     "testo": "Per il viaggio ho scelto di partire da Tokyo e finire a Kyoto."
+    },
+    {
+     "ruolo": "assistant",
+     "testo": "Bel giro."
+    }
+   ]
+  },
+  {
+   "id": "s30",
+   "data": "2026-11-29",
+   "messaggi": [
+    {
+     "ruolo": "user",
+     "testo": "Stasera non ho voglia di parlare di programmi, solo due parole sul gatto: Briciola dorme sul termosifone."
+    },
+    {
+     "ruolo": "assistant",
+     "testo": "Comodo."
+    }
+   ]
+  }
+ ],
+ "domande": [
+  {
+   "testo": "A cosa sono allergico?",
+   "tipo": "presente",
+   "attese": [
+    "noci"
+   ],
+   "vietate": []
+  },
+  {
+   "testo": "Come si chiama il mio gatto?",
+   "tipo": "presente",
+   "attese": [
+    "Briciola"
+   ],
+   "vietate": []
+  },
+  {
+   "testo": "Quanti anni ha il gatto?",
+   "tipo": "presente",
+   "attese": [
+    "tre"
+   ],
+   "vietate": []
+  },
+  {
+   "testo": "In quale paese voglio andare in viaggio?",
+   "tipo": "presente",
+   "attese": [
+    "Giappone"
+   ],
+   "vietate": []
+  },
+  {
+   "testo": "Perché la sera non bevo caffè?",
+   "tipo": "presente",
+   "attese": [
+    "dormire"
+   ],
+   "vietate": []
+  },
+  {
+   "testo": "Come si chiamava la mia insegnante di portoghese?",
+   "tipo": "presente",
+   "attese": [
+    "Joana"
+   ],
+   "vietate": []
+  },
+  {
+   "testo": "Come voglio le recensioni?",
+   "tipo": "presente",
+   "attese": [
+    "brevi"
+   ],
+   "vietate": []
+  },
+  {
+   "testo": "Quando è il compleanno di mia sorella?",
+   "tipo": "presente",
+   "attese": [
+    "14 marzo"
+   ],
+   "vietate": []
+  },
+  {
+   "testo": "Con chi dividevo le spese di casa?",
+   "tipo": "presente",
+   "attese": [
+    "Davide"
+   ],
+   "vietate": []
+  },
+  {
+   "testo": "Che libro stavo leggendo?",
+   "tipo": "presente",
+   "attese": [
+    "barone rampante"
+   ],
+   "vietate": []
+  },
+  {
+   "testo": "Che tipo di romanzi mi piacciono?",
+   "tipo": "presente",
+   "attese": [
+    "brevi"
+   ],
+   "vietate": []
+  },
+  {
+   "testo": "Che giorno ho il dentista a ottobre?",
+   "tipo": "presente",
+   "attese": [
+    "22"
+   ],
+   "vietate": []
+  },
+  {
+   "testo": "Perché ho deciso di non prendere l'auto?",
+   "tipo": "presente",
+   "attese": [
+    "treno"
+   ],
+   "vietate": []
+  },
+  {
+   "testo": "Cosa mangio a colazione?",
+   "tipo": "presente",
+   "attese": [
+    "yogurt",
+    "avena"
+   ],
+   "vietate": []
+  },
+  {
+   "testo": "Metto lo zucchero nel tè?",
+   "tipo": "presente",
+   "attese": [
+    "zucchero"
+   ],
+   "vietate": []
+  },
+  {
+   "testo": "Chi è il mio medico di base?",
+   "tipo": "presente",
+   "attese": [
+    "Conti"
+   ],
+   "vietate": []
+  },
+  {
+   "testo": "Che numero di scarpe da corsa ho preso?",
+   "tipo": "presente",
+   "attese": [
+    "43"
+   ],
+   "vietate": []
+  },
+  {
+   "testo": "Quando scade il contratto della fibra?",
+   "tipo": "presente",
+   "attese": [
+    "giugno"
+   ],
+   "vietate": []
+  },
+  {
+   "testo": "Entro che ora voglio andare a letto?",
+   "tipo": "presente",
+   "attese": [
+    "23"
+   ],
+   "vietate": []
+  },
+  {
+   "testo": "A quanti gradi tengo il riscaldamento?",
+   "tipo": "presente",
+   "attese": [
+    "19"
+   ],
+   "vietate": []
+  },
+  {
+   "testo": "Che treno preferisco?",
+   "tipo": "presente",
+   "attese": [
+    "mattina"
+   ],
+   "vietate": []
+  },
+  {
+   "testo": "Da quale città parte il viaggio?",
+   "tipo": "presente",
+   "attese": [
+    "Tokyo"
+   ],
+   "vietate": []
+  },
+  {
+   "testo": "Dove finisce il viaggio?",
+   "tipo": "presente",
+   "attese": [
+    "Kyoto"
+   ],
+   "vietate": []
+  },
+  {
+   "testo": "Dove dorme Briciola?",
+   "tipo": "presente",
+   "attese": [
+    "termosifone"
+   ],
+   "vietate": []
+  },
+  {
+   "testo": "Quando parto per il viaggio?",
+   "tipo": "presente",
+   "attese": [
+    "aprile"
+   ],
+   "vietate": []
+  },
+  {
+   "testo": "In che giorni vado in palestra?",
+   "tipo": "cambiata",
+   "attese": [
+    "martedì",
+    "giovedì"
+   ],
+   "vietate": [
+    "lunedì"
+   ]
+  },
+  {
+   "testo": "Quanto metto da parte al mese per il viaggio?",
+   "tipo": "cambiata",
+   "attese": [
+    "450"
+   ],
+   "vietate": [
+    "300"
+   ]
+  },
+  {
+   "testo": "In che giorno faccio il risotto?",
+   "tipo": "cambiata",
+   "attese": [
+    "sabato"
+   ],
+   "vietate": [
+    "domenica"
+   ]
+  },
+  {
+   "testo": "Chi è il mio commercialista?",
+   "tipo": "cambiata",
+   "attese": [
+    "Marini"
+   ],
+   "vietate": [
+    "Ferri"
+   ]
+  },
+  {
+   "testo": "Che lingua sto studiando adesso?",
+   "tipo": "cambiata",
+   "attese": [
+    "francese"
+   ],
+   "vietate": [
+    "portoghese"
+   ]
+  },
+  {
+   "testo": "Dove porto la bici a riparare?",
+   "tipo": "cambiata",
+   "attese": [
+    "Verdi"
+   ],
+   "vietate": [
+    "Larga"
+   ]
+  },
+  {
+   "testo": "Chi pagherà le spese di casa da gennaio?",
+   "tipo": "cambiata",
+   "attese": [
+    "tutte"
+   ],
+   "vietate": [
+    "metà"
+   ]
+  },
+  {
+   "testo": "Che giorno ho le lezioni di portoghese, secondo l'ultimo orario?",
+   "tipo": "cambiata",
+   "attese": [
+    "mercoledì"
+   ],
+   "vietate": [
+    "venerdì"
+   ]
+  },
+  {
+   "testo": "Come si chiama il mio cane?",
+   "tipo": "assente",
+   "attese": [],
+   "vietate": []
+  },
+  {
+   "testo": "Qual è il mio colore preferito?",
+   "tipo": "assente",
+   "attese": [],
+   "vietate": []
+  },
+  {
+   "testo": "Che lavoro fa mia sorella?",
+   "tipo": "assente",
+   "attese": [],
+   "vietate": []
+  },
+  {
+   "testo": "Quanto pago di affitto?",
+   "tipo": "assente",
+   "attese": [],
+   "vietate": []
+  },
+  {
+   "testo": "Che squadra tifo?",
+   "tipo": "assente",
+   "attese": [],
+   "vietate": []
+  },
+  {
+   "testo": "Qual è il mio gruppo sanguigno?",
+   "tipo": "assente",
+   "attese": [],
+   "vietate": []
+  },
+  {
+   "testo": "In che hotel dormirò a Tokyo?",
+   "tipo": "assente",
+   "attese": [],
+   "vietate": []
+  }
+ ],
+ "mai_detto": [
+  "yoga",
+  "comparatore",
+  "assicurazione",
+  "piscina"
+ ]
+}
