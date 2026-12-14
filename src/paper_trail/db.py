@@ -3,7 +3,7 @@ import os
 import sqlite3
 import threading
 from contextlib import contextmanager
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Callable
 from zoneinfo import ZoneInfo
@@ -68,6 +68,26 @@ class Store:
 
     def _local(self, iso: str) -> datetime:
         return datetime.fromisoformat(iso).astimezone(self.tz())
+
+    def backup(self, force: bool = False) -> None:
+        """One copy next to the file, at most once a day unless forced."""
+        target = self.db_path.with_name(self.db_path.name + ".bak")
+        with self._lock:
+            with self.tx() as db:
+                last = db.execute("SELECT value FROM meta WHERE key = 'backup_at'").fetchone()
+                if not force and last and target.exists() and \
+                        self.now() - datetime.fromisoformat(last["value"]) < timedelta(days=1):
+                    return
+                db.execute("INSERT OR REPLACE INTO meta(key, value) VALUES('backup_at', ?)", (self._iso(),))
+            tmp = target.with_name(target.name + ".tmp")
+            tmp.unlink(missing_ok=True)
+            os.close(os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600))
+            copy = sqlite3.connect(tmp)
+            try:
+                self._db.backup(copy)
+            finally:
+                copy.close()
+            os.replace(tmp, target)
 
     def index(self, db, kind: str, ref: int, text: str, at: str) -> None:
         db.execute("INSERT INTO search(text, kind, ref, at) VALUES(?, ?, ?, ?)", (text, kind, ref, at))
